@@ -1,0 +1,62 @@
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version '4.0.5'
+    id 'io.spring.dependency-management' version '1.1.7'
+}
+
+group = 'org.example'
+version = '0.0.1-SNAPSHOT'
+description = 'Java_Web_Session12_Bai2'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(17)
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+//code sai - đề bài cho
+//dependencies {
+//    runtimeOnly 'org.projectlombok:lombok'
+//    testImplementation 'org.springframework.boot:spring-boot-starter-validation'
+//}
+
+//Tại sao trong Spring Boot thường KHÔNG cần ghi version?
+//Vì Spring Boot dùng cơ chế Dependency Management thông qua:
+//spring-boot-starter-parent (Maven) hoặc spring-boot-dependencies (Gradle)
+//Cách hoạt động
+
+//Spring Boot đã quy định sẵn version tương thích cho toàn bộ hệ sinh thái:
+//Spring Framework
+//Validation
+//Tomcat
+//...
+
+// Khi bạn khai báo: implementation 'org.springframework.boot:spring-boot-starter-validation'
+// Gradle tự lấy version phù hợp, bạn không cần ghi.
+//Lợi ích
+//Không bị conflict version
+//Không phải tự tìm version tương tích
+//Dự án ổn định hơn
+
+dependencies {
+    implementation 'org.springframework.boot:spring-boot-starter-thymeleaf'
+    implementation 'org.springframework.boot:spring-boot-starter-validation'
+    implementation 'org.springframework.boot:spring-boot-starter-webmvc'
+    compileOnly 'org.projectlombok:lombok'
+    developmentOnly 'org.springframework.boot:spring-boot-devtools'
+    annotationProcessor 'org.projectlombok:lombok'
+    testImplementation 'org.springframework.boot:spring-boot-starter-thymeleaf-test'
+    testImplementation 'org.springframework.boot:spring-boot-starter-validation-test'
+    testImplementation 'org.springframework.boot:spring-boot-starter-webmvc-test'
+    testCompileOnly 'org.projectlombok:lombok'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+    testAnnotationProcessor 'org.projectlombok:lombok'
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+}
